@@ -6,18 +6,23 @@ Against Terna's final statistics, Ember's monthly electricity data for Italy agr
 
 ## What explains each difference
 
-| Difference (Ember − Terna as first published) | Explanation tested | Result |
+| Difference (vs Terna as first published) | Cause | Status |
 | --- | --- | --- |
-| Bioenergy 2024: +14% | Terna revised its 2024 biomass up by 2.5 TWh (+19%) | **Explained.** Against final data −4%. |
-| Solar 2024: −1.1% | Terna's revision (−0.67 TWh) | **Explained.** Against final data +0.7%. |
-| Hydro 2024: +0.8% | Terna's revision (+0.40 TWh) | **Explained.** Against final data 0.0%. |
-| Demand: about −3% | Ember computes demand as generation + net imports; Terna also subtracts pumping and storage charging (2.2–2.3 TWh a year) | **Explained**, to within 0.05 TWh. |
-| Fossil: −6.1% (2023), −6.7% (2024 final) | Ember's Italian monthly series is built mainly from ENTSO-E, which may not cover every thermal plant | **Partly explained.** The gap is about 40% of self-producers' thermal output (21.6 and 21.4 TWh), so "all self-producers missing" is rejected. Partial coverage, equivalent to about 1 GW running all year, remains the leading hypothesis. Needs ENTSO-E unit-level data. |
-| Hydro 2023: −3.3% (final data) | Not revisions; possibly ENTSO-E coverage of small hydro | **Open, small** (1.3 TWh). |
+| Bioenergy 2024: +14% | Terna revision (+2.5 TWh) | Explained: −4% vs final |
+| Solar 2024: −1.1% | Terna revision (−0.67 TWh) | Explained: +0.7% vs final |
+| Hydro 2024: +0.8% | Terna revision (+0.40 TWh) | Explained: 0.0% vs final |
+| Demand: about −3% | Different definition | Explained |
+| Fossil: −6.1% / −6.7% | Thermal coverage of ENTSO-E data | Partly explained |
+| Hydro 2023: −3.3% | Unknown | Open, small |
+
+- **Revisions.** Terna's 2024 monthly data were provisional; the final data in the December 2025 report remove the bioenergy, solar and hydro differences.
+- **Demand.** Ember computes demand as generation + net imports; Terna also subtracts pumping and storage charging (2.2–2.3 TWh a year). The gap is reproduced to within 0.05 TWh.
+- **Fossil.** Ember's Italian monthly series is built mainly from ENTSO-E. The gap is about 40% of self-producers' thermal output (21.6 and 21.4 TWh), so "all self-producers missing" is rejected; partial coverage, equivalent to about 1 GW running all year, remains the leading hypothesis. Settling it needs ENTSO-E unit-level data.
+- **Hydro 2023.** Not a revision (2023 data are final); possibly coverage of small hydro. 1.3 TWh.
 
 ![Bioenergy: provisional vs final](figures/bioenergy_revision.png)
 
-**Practical consequence.** Ember's monthly renewable share for Italy is 46.0% in 2023 and 51.7% in 2024, against 44.2% and 49.7% from Terna's final data on the same definitions. For shares, absolute TWh and emissions, use the reconciled series below.
+**Practical consequence.** Ember's monthly renewable share for Italy is 46.0% in 2023 and 51.7% in 2024, against 44.2% and 49.7% from Terna's final data on the same definitions. If the missing fossil output has the emission factor of the rest of the fleet, Italy's 2024 power-sector emissions are understated by about 5 MtCO2e (around 7%); carbon intensity by about 2%. For shares, absolute TWh and emissions, use the reconciled series below.
 
 **Lesson.** Comparing against provisional data produced a false 14% bioenergy discrepancy. Any check against an official source should record which vintage of that source it uses.
 
@@ -53,7 +58,14 @@ The Terna files are transcribed by hand from PDF. The notebook checks each again
 | Net imports | Saldo estero |
 | Demand | Richiesta di energia elettrica (Terna); generation + net imports (Ember) |
 
-Requirements: Python 3, pandas, matplotlib.
+## How to run
+
+```
+pip install -r requirements.txt
+jupyter notebook italy_ember_vs_terna.ipynb
+```
+
+Run the notebook top to bottom. It reads the files in `data/`, writes the reconciled series to `data/` and the figures to `figures/`.
 
 ## How this was made
 
@@ -62,3 +74,4 @@ The code was written with an AI coding assistant (Claude Code). I chose the sour
 ## Next step
 
 Download ENTSO-E's *Actual Generation per Production Type* and *per Generation Unit* for Italy, to identify which thermal output is missing and close the fossil gap.
+
